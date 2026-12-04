@@ -8,7 +8,7 @@ local workshopParked = require "AcesRailWorkshopAircraftParked"
 C.kind = "car_aces_f16"
 C.aircraftOnlyKind = "car_aces_f16_only"
 C.cart = "Base.TrailerVSCAmmo"
-C.cartSetback = 8.19125
+C.cartSetback = 9.45
 C.channel = "AcesRailCargo"
 
 local aircraftScripts = {
@@ -91,6 +91,17 @@ function C.isFlatcar(kind)
     return kind == C.kind or kind == C.aircraftOnlyKind
 end
 
+-- Rendered deck dimensions in world tiles. The long wagon only widens
+-- around the two cart bays, and its deck is asymmetric along the rails.
+local deckSections = {
+    [C.kind] = {{-11.55, 9.0325, 1.80075}, {-11.4555, -6.4575, 2.34675}},
+    [C.aircraftOnlyKind] = {{-6.9825, 6.9825, 1.80075}},
+}
+
+function C.deckSections(kind) return deckSections[kind] end
+
+C.deckHeight = 1.157 * 1.05 / 3
+
 function C.unit(id, visualOnly)
     local api = RR.API
     if api.VERSION < 1 or not api.available() or not api.unitOf then return end
@@ -135,10 +146,11 @@ local function targetDistance(unit, square)
     if square:getZ() ~= math.floor(unit.z+.5) then return end
     local dx, dy = C.facing(unit)
     local x, y = square:getX()+.5-unit.x, square:getY()+.5-unit.y
-    local definition = RR.Consist.KINDS[unit.kind]
-    if math.abs(x*dx+y*dy) <= definition.bodyLength/2+2
-        and math.abs(x*dy-y*dx) <= definition.bodyWidth/2+2 then
-        return x*x+y*y
+    local along, across = x*dx+y*dy, math.abs(x*dy-y*dx)
+    for _, section in ipairs(C.deckSections(unit.kind)) do
+        if along >= section[1]-2 and along <= section[2]+2 and across <= section[3]+2 then
+            return x*x+y*y
+        end
     end
 end
 

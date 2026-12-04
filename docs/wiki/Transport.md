@@ -26,7 +26,7 @@ Stop the train and stand on the wagon's level. Use the **Aircraft flatcar** grou
 
 | Available on both flatcars | Standard flatcar only |
 | --- | --- |
-| F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang, AH-1 SuperCobra | Chinook, Black Hawk, Kafeena UH-1 |
-| Scrap Minicopter, Little Bird, Gyrocopter, Homemade Gyro, FTZ Hummingbird, Orca and Hellcat in all supported liveries | LV93 Business Jet, AirBuzz Sparrow |
+| F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, Kafeena UH-1, MH-92 Nightfang, AH-1 SuperCobra | Chinook, Black Hawk |
+| AirBuzz Sparrow, Scrap Minicopter, Little Bird, Gyrocopter, Homemade Gyro, FTZ Hummingbird, Orca and Hellcat in all supported liveries | LV93 Business Jet |
 
 The standard flatcar carries the F-16 and Rafale with detached surfaces stowed on deck. They ride assembled on the short flatcar. The MiG-29 is shown on wheel supports on the standard flatcar and as crated cargo on the short flatcar. Helicopter and gyro blades use the stowed positions of their individual transport profiles. Lower retractable landing gear and stop the rotors before loading. Empty any sling or deck payload, clear floor cargo from the Chinook and close its ramp. Use Core 0.0.232 or newer for the latest restoration of liquids, cargo in seats and mounted items.

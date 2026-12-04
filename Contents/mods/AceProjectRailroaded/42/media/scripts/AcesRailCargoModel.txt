@@ -291,22 +291,22 @@ module Base
         }
         attachment AcesRailLoadS1Forward
         {
-            offset = 0 1.656998 -3.135714,
+            offset = 0 1.656998 -4.564286,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadS1Reverse
         {
-            offset = 0 1.656998 -0.564286,
+            offset = 0 1.656998 0.864286,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadS2Forward
         {
-            offset = 0 1.656998 -3.135714,
+            offset = 0 1.656998 -4.564286,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadS2Reverse
         {
-            offset = 0 1.656998 -0.564286,
+            offset = 0 1.656998 0.864286,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadSTiesForward
@@ -541,112 +541,112 @@ module Base
         }
         attachment AcesRailLoadWUH11Forward
         {
-            offset = 0 2.03319 -2.721133,
+            offset = 0 2.03319 -2.140181,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH11Reverse
         {
-            offset = 0 2.03319 2.171133,
+            offset = 0 2.03319 1.590181,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH12Forward
         {
-            offset = -0.010086 2.486895 -4.994648,
+            offset = -0.010086 2.486895 -4.413695,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH12Reverse
         {
-            offset = 0.010086 2.486895 4.444648,
+            offset = 0.010086 2.486895 3.863695,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH13Forward
         {
-            offset = -1 1.966524 -2.102086,
+            offset = -1 1.966524 -1.521133,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH13Reverse
         {
-            offset = 1 1.966524 1.552086,
+            offset = 1 1.966524 0.971133,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH14Forward
         {
-            offset = 1 1.966524 -2.102086,
+            offset = 1 1.966524 -1.521133,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH14Reverse
         {
-            offset = -1 1.966524 1.552086,
+            offset = -1 1.966524 0.971133,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH15Forward
         {
-            offset = -0.971429 1.728429 -5.816371,
+            offset = -0.971429 1.728429 -5.235419,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH15Reverse
         {
-            offset = 0.971429 1.728429 5.266371,
+            offset = 0.971429 1.728429 4.685419,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH16Forward
         {
-            offset = 0.971429 1.728429 -5.816371,
+            offset = 0.971429 1.728429 -5.235419,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH16Reverse
         {
-            offset = -0.971429 1.728429 5.266371,
+            offset = -0.971429 1.728429 4.685419,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH17Forward
         {
-            offset = 0 1.537952 -2.721133,
+            offset = 0 1.537952 -2.140181,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH17Reverse
         {
-            offset = 0 1.537952 2.171133,
+            offset = 0 1.537952 1.590181,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH18Forward
         {
-            offset = 1 1.966524 -2.102086,
+            offset = 1 1.966524 -1.521133,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH18Reverse
         {
-            offset = -1 1.966524 1.552086,
+            offset = -1 1.966524 0.971133,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH19Forward
         {
-            offset = -1 1.966524 -2.102086,
+            offset = -1 1.966524 -1.521133,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH19Reverse
         {
-            offset = 1 1.966524 1.552086,
+            offset = 1 1.966524 0.971133,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH110Forward
         {
-            offset = 0.971429 1.728429 -5.816371,
+            offset = 0.971429 1.728429 -5.235419,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH110Reverse
         {
-            offset = -0.971429 1.728429 5.266371,
+            offset = -0.971429 1.728429 4.685419,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH111Forward
         {
-            offset = -0.971429 1.728429 -5.816371,
+            offset = -0.971429 1.728429 -5.235419,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWUH111Reverse
         {
-            offset = 0.971429 1.728429 5.266371,
+            offset = 0.971429 1.728429 4.685419,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWUH1TiesForward
@@ -1832,22 +1832,22 @@ module Base
         }
         attachment AcesRailLoadS1Forward
         {
-            offset = 0 1.656998 -1.285714,
+            offset = 0 1.656998 -2.714286,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadS1Reverse
         {
-            offset = 0 1.656998 1.285714,
+            offset = 0 1.656998 2.714286,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadS2Forward
         {
-            offset = 0 1.656998 -1.285714,
+            offset = 0 1.656998 -2.714286,
             rotate = 0 180 0,
         }
         attachment AcesRailLoadS2Reverse
         {
-            offset = 0 1.656998 1.285714,
+            offset = 0 1.656998 2.714286,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadSTiesForward
@@ -1936,6 +1936,126 @@ module Base
             rotate = 0 180 0,
         }
         attachment AcesRailLoadWSCRAPMINICOPTERTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH11Forward
+        {
+            offset = 0 2.03319 -2.140181,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH11Reverse
+        {
+            offset = 0 2.03319 2.140181,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH12Forward
+        {
+            offset = -0.010086 2.486895 -4.413695,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH12Reverse
+        {
+            offset = 0.010086 2.486895 4.413695,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH13Forward
+        {
+            offset = -1 1.966524 -1.521133,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH13Reverse
+        {
+            offset = 1 1.966524 1.521133,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH14Forward
+        {
+            offset = 1 1.966524 -1.521133,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH14Reverse
+        {
+            offset = -1 1.966524 1.521133,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH15Forward
+        {
+            offset = -0.971429 1.728429 -5.235419,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH15Reverse
+        {
+            offset = 0.971429 1.728429 5.235419,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH16Forward
+        {
+            offset = 0.971429 1.728429 -5.235419,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH16Reverse
+        {
+            offset = -0.971429 1.728429 5.235419,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH17Forward
+        {
+            offset = 0 1.537952 -2.140181,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH17Reverse
+        {
+            offset = 0 1.537952 2.140181,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH18Forward
+        {
+            offset = 1 1.966524 -1.521133,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH18Reverse
+        {
+            offset = -1 1.966524 1.521133,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH19Forward
+        {
+            offset = -1 1.966524 -1.521133,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH19Reverse
+        {
+            offset = 1 1.966524 1.521133,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH110Forward
+        {
+            offset = 0.971429 1.728429 -5.235419,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH110Reverse
+        {
+            offset = -0.971429 1.728429 5.235419,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH111Forward
+        {
+            offset = -0.971429 1.728429 -5.235419,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH111Reverse
+        {
+            offset = 0.971429 1.728429 5.235419,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH1TiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH1TiesReverse
         {
             offset = 0 0.774143 0,
             rotate = 0 0 0,
@@ -2158,6 +2278,146 @@ module Base
         attachment AcesRailLoadWHOMEMADEGYROReserveCanReverse
         {
             offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW1Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW1Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW2Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW2Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW3Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW3Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW4Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW4Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW5Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW5Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW6Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW6Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW7Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW7Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW8Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW8Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW9Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW9Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW10Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW10Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW11Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW11Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW12Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW12Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW13Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW13Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROWTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROWTiesReverse
+        {
+            offset = 0 0.774143 0,
             rotate = 0 0 0,
         }
         attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE1Forward

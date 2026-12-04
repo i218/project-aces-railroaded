@@ -1,3 +1,10 @@
+[h1]AceProject - Railroaded 0.0.18[/h1]
+[list]
+[*]Kafeena's UH-1 and AirBuzz Sparrow now fit both flatcars.
+[*]Updated SuperCobra, UH-1 and Sparrow transport fittings.
+[*]Matched deck picking and cart unloading to the wagon geometry. Opening cargo menus requests one server snapshot of every slot.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.17[/h1]
 [list]
 [*]Added 21 Highway aircraft variants, their loaded models and parking checks.

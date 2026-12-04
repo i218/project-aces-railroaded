@@ -9,12 +9,17 @@ local function receive(player, car, action, result, slot, reserveCan, cargoStatu
     if action == "view" then
         local appearance, receipt = result:match("^([012%-][012%-][012%-][A-Za-z0-9]*):(.+)$")
         result = appearance or result
-        if not result:match("^[012%-][012%-][012%-][A-Za-z0-9]*$") then return end
+        if not result:match("^[012%-][012%-][012%-][A-Za-z0-9]*$") then
+            status[car] = nil
+            return
+        end
         if type(cargoStatus) == "table" then
-            status[car] = status[car] or {}
+            status[car] = {}
             for i = 1, 3 do
                 if type(cargoStatus[i]) == "string" then status[car][i-1] = cargoStatus[i] end
             end
+        elseif not receipt then
+            status[car] = nil
         end
         if receipt and #receipt == 36 then
             status[car] = status[car] or {}
@@ -122,7 +127,7 @@ local function offerAircraftAction(player, train)
     if not car then return end
     local unit, speed = C.unit(car)
     if not unit or not speed or speed > .08 or unit.derailed then return end
-    send(player, car, "status", {slot = 0})
+    send(player, car, "view", {withReceipt = true})
     local value = status[car] and status[car][0]
     if value and #value == 36 then
         return "unloadAircraft", unloadIcon, function(who) showUnloadRadial(who, car, value) end
@@ -159,7 +164,6 @@ function ISVehicleMenu.showRadialMenuOutside(player)
 end
 
 local function addOptions(menu, player, car, slot, target)
-    send(player, car, "status", {slot = slot})
     local value = status[car] and status[car][slot]
     if not value or (value ~= "empty" and #value ~= 36) then
         local label = value == "unavailable" and "unavailable" or "busy"
@@ -217,23 +221,25 @@ local function pointedFlatcar(player, context)
     local sx, sy = context.requestX, context.requestY
     return C.nearest(player, nil, nil, function(unit)
         local dx, dy = C.facing(unit)
-        local deck = RR.Consist.KINDS[unit.kind]
-        local l, w = deck.bodyLength/2, deck.bodyWidth/2
-        local z = unit.z + 1.157*1.05/3
-        local corners = {{-l,-w}, {l,-w}, {l,w}, {-l,w}}
-        local first, previous, positive, negative
-        for i = 1, 5 do
-            local point = corners[(i-1)%4+1]
-            local wx, wy = unit.x+dx*point[1]-dy*point[2], unit.y+dy*point[1]+dx*point[2]
-            local nextPoint = i == 5 and first or {isoToScreenX(index,wx,wy,z), isoToScreenY(index,wx,wy,z)}
-            if previous then
-                local cross = (nextPoint[1]-previous[1])*(sy-previous[2])-(nextPoint[2]-previous[2])*(sx-previous[1])
-                positive, negative = positive or cross>.01, negative or cross<-.01
-                if positive and negative then return false end
+        local z = unit.z + C.deckHeight
+        for _, section in ipairs(C.deckSections(unit.kind)) do
+            local back, front, width = section[1], section[2], section[3]
+            local corners = {{back,-width}, {front,-width}, {front,width}, {back,width}}
+            local first, previous, positive, negative
+            for i = 1, 5 do
+                local point = corners[(i-1)%4+1]
+                local wx, wy = unit.x+dx*point[1]-dy*point[2], unit.y+dy*point[1]+dx*point[2]
+                local nextPoint = i == 5 and first or {isoToScreenX(index,wx,wy,z), isoToScreenY(index,wx,wy,z)}
+                if previous then
+                    local cross = (nextPoint[1]-previous[1])*(sy-previous[2])-(nextPoint[2]-previous[2])*(sx-previous[1])
+                    positive, negative = positive or cross>.01, negative or cross<-.01
+                    if positive and negative then break end
+                end
+                first, previous = first or nextPoint, nextPoint
             end
-            first, previous = first or nextPoint, nextPoint
+            if (positive and not negative) or (negative and not positive) then return true end
         end
-        return positive or negative
+        return false
     end)
 end
 
@@ -244,11 +250,19 @@ Events.OnFillWorldObjectContextMenu.Add(function(playerIndex, context, objects, 
     local target = objects and objects[1]
     local square = target and target.getSquare and target:getSquare()
     local car, kind = pointedFlatcar(player, context)
-    if not car then car, kind = C.nearest(player, nil, square) end
+    if not car and (square or not context.requestX or not context.requestY) then
+        car, kind = C.nearest(player, nil, square)
+    end
     if not car then return end
     local row = context:addOption(getText("IGUI_AcesRailCargo_menu"))
     local menu = ISContextMenu:getNew(context)
     context:addSubMenu(row, menu)
+    local unit, speed = C.unit(car)
+    if not unit or not speed or speed > .08 or unit.derailed then
+        menu:addOption(getText("IGUI_AcesRailCargo_stop")).notAvailable = true
+        return
+    end
+    send(player, car, "view", {withReceipt = true})
     addOptions(menu, player, car, 0, target)
     if kind ~= C.kind then return end
     local corners = {"cartLeft", "cartRight"}

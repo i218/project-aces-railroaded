@@ -1,7 +1,7 @@
 name=AceProject - Railroaded
 id=AceProjectRailroaded
 description=Aircraft transport for Railroader and Project Aces Core.
-modversion=0.0.17
+modversion=0.0.18
 versionMin=42.21
 versionMax=42.22
 require=\Railroader,\ProjectAcesCore

@@ -5,7 +5,7 @@
 [h2]Погрузка и выгрузка[/h2]
 [list]
 [*]Поддерживаются F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, МиГ-29, UH-1B Huey, MH-92 Nightfang и AH-1 SuperCobra. На обеих платформах видна погруженная техника. Лопасти вертолётов уложены на палубе. На стандартной платформе у Rafale снимаются и укладываются крылья, переднее оперение и киль. На короткой платформе МиГ-29 перевозится в ящике.
-[*]Также поддерживаются Scrap Minicopter, Little Bird, Gyrocopter, Homemade Gyro и FTZ Hummingbird, Orca и Hellcat. Для Chinook, Black Hawk, UH-1 от Kafeena, LV93 Business Jet и AirBuzz Sparrow нужна стандартная платформа.
+[*]Также поддерживаются Scrap Minicopter, Little Bird, Gyrocopter, Homemade Gyro, UH-1 от Kafeena, AirBuzz Sparrow и FTZ Hummingbird, Orca и Hellcat. Для Chinook, Black Hawk и LV93 Business Jet нужна стандартная платформа.
 [*]Чтобы добавить короткую платформу без мест для тележек, используйте [b]/rrcar add 1 acesaircraftonly[/b].
 [*]На платформе F-16 стоит на шасси на транспортной паллете, фонарь закрыт чехлом.
 [*]Длина стандартной платформы без сцепок — 20,58 клетки. F-16 стоит на шасси, крылья лежат на тележке под носом, а оперение — на ложементе под хвостом.

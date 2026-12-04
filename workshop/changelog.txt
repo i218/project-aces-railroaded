@@ -1,15 +1,7 @@
-[h1]AceProject - Railroaded 0.0.17[/h1]
+[h1]AceProject - Railroaded 0.0.18[/h1]
 
 [list]
-[*]Added 21 aircraft variants from Highway, with fitted transport models, stowed blades, wheel supports and optional tie-downs. The gyro reserve can is shown only when loaded with the aircraft.
-[*]Loading checks parked height, rotor and gear state, carried loads and the Chinook ramp. Cart unloading checks the footprint of nearby wagons.
-[*]Load and unload from the stopped flatcar's V menu or click its visible deck. In multiplayer, the server supplies the cargo status for all slots on opening the menu.
-[*]Use Project Aces Core 0.0.232 or newer for the latest restoration of seat cargo, fluids and mounted items.
-[/list]
-
-[h1]AceProject - Railroaded 0.0.16[/h1]
-
-[h2]Mod ID[/h2]
-[list]
-[*]The Mod ID is now AceProjectRailroaded. Re-enable Railroaded in existing solo saves or replace AcesRailCargo in the server's Mods= list. The Workshop ID and saved cargo carry over.
+[*]Kafeena's UH-1 and AirBuzz Sparrow can now use the short flatcar. Updated the UH-1 and Sparrow transport fittings and the SuperCobra's restraints.
+[*]Deck selection follows the outline of the flatcar, including the wider rear cart bays. Cart unloading starts beside its bay.
+[*]Opening the cargo menu requests the current state of all slots from the server. The deck menu tells players to stop the train before handling cargo.
 [/list]

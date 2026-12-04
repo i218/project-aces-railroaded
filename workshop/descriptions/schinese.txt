@@ -5,7 +5,7 @@
 [h2]装载与卸载[/h2]
 [list]
 [*]支持 F-16 Falcon、Rafale B、Cessna 172、PA-18 Super Cub、Midwest Hornet、MiG-29、UH-1B Huey、MH-92 Nightfang 和 AH-1 SuperCobra。两种平车都会显示所装载的飞机，直升机桨叶收纳在车板上。标准平车运输 Rafale 时，机翼、鸭翼和垂直尾翼拆下并固定在车板上。MiG-29 使用短平车时装箱运输。
-[*]还支持 Scrap Minicopter、Little Bird、Gyrocopter、Homemade Gyro 以及 FTZ Hummingbird、Orca 和 Hellcat。Chinook、Black Hawk、Kafeena UH-1、LV93 Business Jet 和 AirBuzz Sparrow 需要标准平车。
+[*]还支持 Scrap Minicopter、Little Bird、Gyrocopter、Homemade Gyro、Kafeena UH-1、AirBuzz Sparrow 以及 FTZ Hummingbird、Orca 和 Hellcat。Chinook、Black Hawk 和 LV93 Business Jet 需要标准平车。
 [*]列车停稳后，可右键点击车板或在车旁按 [b]V[/b] 装载飞机，也可向左侧、右侧或后方卸载。飞机相对平车的朝向保持不变。
 [*]使用 [b]/rrcar add 1 acesaircraftonly[/b] 添加不设弹药拖车位的短平车。
 [*]装载后，F-16 以自身起落架停放在运输托盘上，座舱盖覆有帆布罩。
