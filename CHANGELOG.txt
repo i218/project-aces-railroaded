@@ -1,3 +1,8 @@
+[h1]AceProject - Railroaded 0.0.19[/h1]
+[list]
+[*]Added switchable F-16 transport configurations, static Real USA F-16 displays and corrected model visibility during unloading.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.18[/h1]
 [list]
 [*]Kafeena's UH-1 and AirBuzz Sparrow now fit both flatcars.

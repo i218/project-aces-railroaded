@@ -134,6 +134,10 @@ def generate(highway):
     for part, suffix in ((1, ""), ("Ties", "Ties")):
         component("D", part, PREFIX + "RafalePacked" + suffix, "Vehicles/AcesRailRafalePacked",
                   1, 0, 0, .20, 0)
+    for code, centre in (("FA", 0), ("FP", -.42)):
+        for part, suffix in ((1, ""), ("Ties", "Ties")):
+            component(code, part, PREFIX + code + suffix, "Vehicles/AcesRailF16Options",
+                      1, 0, ROAD_DECK, centre, 0)
     add_workshop_aircraft(road.parents[1], source, component)
     model_path = MEDIA / "scripts/AcesRailCargoModel.txt"
     original = model_path.read_text(encoding="utf-8")

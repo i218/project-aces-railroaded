@@ -47,6 +47,8 @@ blender -b --python tools/build-rail-flatcar.py -- --aircraft-only Contents/mods
 
 To rebuild cargo attachments, pass the Highway source checkout to `tools/build-transport-visuals.py`. To rebuild the packed Rafale, open the transport assembly in background Blender and run `tools/build-packed-rafale.py` with the Highway checkout and Railroaded's `42/media` folder as arguments after `--`. These build inputs come from [AceProject - Highway](https://github.com/i218/AceProject-Highway).
 
+To rebuild the alternate F-16 configurations, open `F16-Transport.blend` in background Blender and run `tools/build-f16-options.py` with the same two arguments.
+
 ## Permissions
 
 You may download, install and play Railroaded. Ask the Project Aces authors

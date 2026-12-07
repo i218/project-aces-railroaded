@@ -24,5 +24,13 @@
   "IGUI_AcesRailCargo_tiesSecured": "Cables secured",
   "IGUI_AcesRailCargo_tiesReleased": "Cables released",
   "IGUI_AcesRailCargo_unloadAircraft": "Unload aircraft",
-  "IGUI_AcesRailCargo_rear": "Behind the wagon"
+  "IGUI_AcesRailCargo_rear": "Behind the wagon",
+  "IGUI_AcesRailCargo_pack": "Pack the F-16 for transport",
+  "IGUI_AcesRailCargo_unpack": "Assemble the F-16 on the flatcar",
+  "IGUI_AcesRailCargo_packed": "F-16 packed for transport",
+  "IGUI_AcesRailCargo_unpacked": "F-16 assembled",
+  "IGUI_AcesRailCargo_loadDisplay": "Load Real USA F-16 display",
+  "IGUI_AcesRailCargo_displayLoaded": "F-16 display loaded",
+  "IGUI_AcesRailCargo_displayUnloaded": "F-16 display unloaded",
+  "IGUI_AcesRailCargo_incompleteDisplay": "The display must be intact and fully loaded in the world"
 }

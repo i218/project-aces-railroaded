@@ -8,11 +8,12 @@ local workshopParked = require "AcesRailWorkshopAircraftParked"
 C.kind = "car_aces_f16"
 C.aircraftOnlyKind = "car_aces_f16_only"
 C.cart = "Base.TrailerVSCAmmo"
+C.f16 = "Base.VSCF16Block40"
 C.cartSetback = 9.45
 C.channel = "AcesRailCargo"
 
 local aircraftScripts = {
-    ["Base.VSCF16Block40"] = {"F", 9, 5.6, "", "R"},
+    [C.f16] = {"F", 9, 5.6, "F", "f"},
     ["Base.VSCRafaleB"] = {"A", 8.5, 6, "A", "B"},
     ["Base.Cessna172"] = {"E", 5, 6.4},
     ["Base.PA18SuperCub"] = {"P", 5, 6.4},

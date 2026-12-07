@@ -24,5 +24,13 @@
   "IGUI_AcesRailCargo_tiesSecured": "Тросы закреплены",
   "IGUI_AcesRailCargo_tiesReleased": "Тросы отпущены",
   "IGUI_AcesRailCargo_unloadAircraft": "Выгрузить самолёт",
-  "IGUI_AcesRailCargo_rear": "Назад"
+  "IGUI_AcesRailCargo_rear": "Назад",
+  "IGUI_AcesRailCargo_pack": "Сложить F-16 для перевозки",
+  "IGUI_AcesRailCargo_unpack": "Собрать F-16 на платформе",
+  "IGUI_AcesRailCargo_packed": "F-16 уложен для перевозки",
+  "IGUI_AcesRailCargo_unpacked": "F-16 собран",
+  "IGUI_AcesRailCargo_loadDisplay": "Погрузить статический F-16 из Real USA",
+  "IGUI_AcesRailCargo_displayLoaded": "Статический F-16 погружен",
+  "IGUI_AcesRailCargo_displayUnloaded": "Статический F-16 выгружен",
+  "IGUI_AcesRailCargo_incompleteDisplay": "Все части экспоната должны быть на месте и прогружены"
 }

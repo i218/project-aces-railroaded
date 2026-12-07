@@ -2,6 +2,7 @@ require "Vehicles/ISUI/ISVehicleMenu"
 require "AcesRailCargoAuthority"
 require "AcesRailCargoVisual"
 local C = AcesRailCargo
+local display = C.realUSADisplay
 local status, loaded, visible = {}, {}, {}
 local nextVisualUpdate = 0
 
@@ -29,6 +30,7 @@ local function receive(player, car, action, result, slot, reserveCan, cargoStatu
         for i = 1, 3 do
             local bit = result:sub(i, i)
             if bit ~= "-" then state[i] = bit end
+            if i == 1 and bit == "-" then state[i] = "0" end
             if status[car] and bit == "0" then status[car][i-1] = "empty" end
             if status[car] and bit == "-" then status[car][i-1] = "busy" end
         end
@@ -37,6 +39,7 @@ local function receive(player, car, action, result, slot, reserveCan, cargoStatu
             state.reserveCan = reserveCan == true
         end
         loaded[car] = state
+        if visible[car] then C.showCargo(visible[car], state) end
         return
     end
     if result == "tiesReleased" or result == "tiesSecured" then
@@ -59,6 +62,10 @@ local function send(player, car, action, args)
     else
         local result, reserveCan, cargoStatus = C.handle(action, player, args)
         receive(player, car, action, result, args.slot or 0, reserveCan, cargoStatus)
+        if action ~= "view" and action ~= "status" then
+            result, reserveCan, cargoStatus = C.handle("view", player, {car=car,withReceipt=true})
+            receive(player, car, "view", result, 0, reserveCan, cargoStatus)
+        end
     end
 end
 
@@ -96,6 +103,18 @@ local function unloadAt(player, car, token, side)
     send(player, car, "unload", {slot = 0, side = side, token = token})
 end
 
+local function packAction(car, kind)
+    local code = loaded[car] and loaded[car].presentation
+    code = code and code:upper()
+    if code == "FP" or (code == "F" and kind == C.kind) then return "unpack" end
+    if code == "FA" or code == "F" then return "pack" end
+end
+
+local function nearbyDisplays(player, unit)
+    if display and unit and unit.kind == C.kind then return display.findNearby(player, unit) end
+    return {}
+end
+
 local function showUnloadRadial(player, car, token)
     local unit, speed = C.unit(car)
     if not unit or not speed or speed > .08 or unit.derailed or not C.near(player, unit, 11) then return end
@@ -104,6 +123,12 @@ local function showUnloadRadial(player, car, token)
     for _, direction in ipairs(directions) do
         menu:addSlice(getText("IGUI_AcesRailCargo_" .. direction.key), getTexture(unloadIcon),
                       unloadAt, player, car, token, direction.side)
+    end
+    local action = packAction(car, unit.kind)
+    if action then
+        menu:addSlice(getText("IGUI_AcesRailCargo_" .. action), getTexture(loadIcon), function()
+            send(player, car, action, {token=token})
+        end)
     end
     RR.CabMenu.presentMenu(menu, player)
 end
@@ -119,6 +144,11 @@ local function showLoadRadial(player, car)
             send(player, car, "load", {slot = 0, vehicle = id})
         end)
     end
+    for _, point in ipairs(nearbyDisplays(player, unit)) do
+        menu:addSlice(getText("IGUI_AcesRailCargo_loadDisplay"), getTexture(loadIcon), function()
+            send(player, car, "loadDisplay", {x=point.x,y=point.y})
+        end)
+    end
     RR.CabMenu.presentMenu(menu, player)
 end
 
@@ -132,7 +162,7 @@ local function offerAircraftAction(player, train)
     if value and #value == 36 then
         return "unloadAircraft", unloadIcon, function(who) showUnloadRadial(who, car, value) end
     end
-    if value == "empty" and #nearbyVehicles(player, unit, 0) > 0 then
+    if value == "empty" and (#nearbyVehicles(player, unit, 0) > 0 or #nearbyDisplays(player, unit) > 0) then
         return "load", loadIcon, function(who) showLoadRadial(who, car) end
     end
 end
@@ -173,6 +203,7 @@ local function addOptions(menu, player, car, slot, target)
         local candidates = unit and nearbyVehicles(player, unit, slot) or {}
         local key = slot == 0 and "load" or "loadCart"
         local label = getText("IGUI_AcesRailCargo_" .. key)
+        local displays = slot == 0 and nearbyDisplays(player, unit) or {}
         local function loadVehicle(_, id)
             send(player, car, "load", {slot = slot, vehicle = id})
         end
@@ -186,8 +217,13 @@ local function addOptions(menu, player, car, slot, target)
             end
         elseif candidates[1] then
             menu:addOption(label, target, loadVehicle, candidates[1].id)
-        else
+        elseif #displays == 0 then
             menu:addOption(label).notAvailable = true
+        end
+        for _, point in ipairs(displays) do
+            menu:addOption(getText("IGUI_AcesRailCargo_loadDisplay"), target, function()
+                send(player, car, "loadDisplay", {x=point.x,y=point.y})
+            end)
         end
     elseif #value == 36 and C.tieDownsEnabled() then
         local rendered = loaded[car] and loaded[car][slot+1]
@@ -203,6 +239,13 @@ local function addOptions(menu, player, car, slot, target)
             send(player, car, "unload", {slot = slot, side = 1, token = value})
         end)
     else
+        local unit = C.unit(car)
+        local action = unit and packAction(car, unit.kind)
+        if action then
+            menu:addOption(getText("IGUI_AcesRailCargo_" .. action), target, function()
+                send(player, car, action, {token=value})
+            end)
+        end
         local row = menu:addOption(getText("IGUI_AcesRailCargo_unloadAircraft"))
         local child = ISContextMenu:getNew(menu)
         menu:addSubMenu(row, child)
@@ -287,7 +330,7 @@ Events.OnTick.Add(function()
             if C.isFlatcar(unit.kind) and unit.id and unit.animal then
                 local animal = unit.animal
                 if (animal:getX()-p:getX())^2 + (animal:getY()-p:getY())^2 < 78^2 then
-                    seen[unit.id] = true
+                    seen[unit.id] = animal
                     send(p, unit.id, "view", {withReceipt = true})
                     C.showCargo(animal, loaded[unit.id])
                 end

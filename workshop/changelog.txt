@@ -1,3 +1,11 @@
+[h1]AceProject - Railroaded 0.0.19[/h1]
+
+[list]
+[*]Pack or assemble a loaded F-16 using the V or deck context menu on either flatcar.
+[*]The standard flatcar can carry a complete static F-16 display from Real USA and unload it in its original orientation.
+[*]The deck copy disappears during aircraft unloading and returns if the aircraft stays on the wagon.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.18[/h1]
 
 [list]

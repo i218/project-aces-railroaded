@@ -24,5 +24,13 @@
   "IGUI_AcesRailCargo_tiesSecured": "缆绳已固定",
   "IGUI_AcesRailCargo_tiesReleased": "缆绳已松开",
   "IGUI_AcesRailCargo_unloadAircraft": "卸载飞机",
-  "IGUI_AcesRailCargo_rear": "向后卸载"
+  "IGUI_AcesRailCargo_rear": "向后卸载",
+  "IGUI_AcesRailCargo_pack": "拆装 F-16 以便运输",
+  "IGUI_AcesRailCargo_unpack": "在平车上组装 F-16",
+  "IGUI_AcesRailCargo_packed": "F-16 已装入运输支架",
+  "IGUI_AcesRailCargo_unpacked": "F-16 已组装",
+  "IGUI_AcesRailCargo_loadDisplay": "装载 Real USA 的 F-16 展品",
+  "IGUI_AcesRailCargo_displayLoaded": "F-16 展品已装载",
+  "IGUI_AcesRailCargo_displayUnloaded": "F-16 展品已卸载",
+  "IGUI_AcesRailCargo_incompleteDisplay": "展品必须完整，且所有部件均已加载到世界中"
 }

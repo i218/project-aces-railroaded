@@ -349,6 +349,46 @@ module Base
             offset = 0 0.774143 -1.059524,
             rotate = 0 0 0,
         }
+        attachment AcesRailLoadFA1Forward
+        {
+            offset = 0 1.157 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFA1Reverse
+        {
+            offset = 0 1.157 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadFATiesForward
+        {
+            offset = 0 1.157 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFATiesReverse
+        {
+            offset = 0 1.157 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadFP1Forward
+        {
+            offset = 0 1.157 0.4,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFP1Reverse
+        {
+            offset = 0 1.157 -0.4,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadFPTiesForward
+        {
+            offset = 0 1.157 0.4,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFPTiesReverse
+        {
+            offset = 0 1.157 -0.4,
+            rotate = 0 0 0,
+        }
         attachment AcesRailLoadWSCRAPMINICOPTER1Forward
         {
             offset = 0 1.157 -1.109524,
@@ -1870,6 +1910,46 @@ module Base
             offset = 0 0.774143 1.285714,
             rotate = 0 0 0,
         }
+        attachment AcesRailLoadFA1Forward
+        {
+            offset = 0 1.157 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFA1Reverse
+        {
+            offset = 0 1.157 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadFATiesForward
+        {
+            offset = 0 1.157 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFATiesReverse
+        {
+            offset = 0 1.157 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadFP1Forward
+        {
+            offset = 0 1.157 0.4,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFP1Reverse
+        {
+            offset = 0 1.157 -0.4,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadFPTiesForward
+        {
+            offset = 0 1.157 0.4,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadFPTiesReverse
+        {
+            offset = 0 1.157 -0.4,
+            rotate = 0 0 0,
+        }
         attachment AcesRailLoadWSCRAPMINICOPTER1Forward
         {
             offset = 0 1.157 -1.109524,
@@ -3156,6 +3236,46 @@ module Base
     {
         mesh = AcesRailLoadRafalePackedTies,
         texture = Vehicles/AcesRailRafalePacked,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadFA1
+    {
+        mesh = AcesRailLoadFA,
+        texture = Vehicles/AcesRailF16Options,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadFATies
+    {
+        mesh = AcesRailLoadFATies,
+        texture = Vehicles/AcesRailF16Options,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadFP1
+    {
+        mesh = AcesRailLoadFP,
+        texture = Vehicles/AcesRailF16Options,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadFPTies
+    {
+        mesh = AcesRailLoadFPTies,
+        texture = Vehicles/AcesRailF16Options,
         static = true,
         invertX = false,
         scale = 0.952381,
@@ -4661,6 +4781,38 @@ module Base
         ItemType = base:normal,
         DisplayCategory = Hidden,
         StaticModel = AcesRailLoadDTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadFA1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadFA1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadFATies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadFATies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadFP1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadFP1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadFPTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadFPTies,
         Weight = 0,
     }
 

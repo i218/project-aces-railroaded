@@ -23,6 +23,7 @@ RUNTIME = {
         "client/AcesRailCargoClient.lua", "client/AcesRailCargoVisual.lua", "server/AcesRailCargoServer.lua",
         "shared/AcesRailCargo.lua", "shared/AcesRailCargoAnimal.lua", "shared/AcesRailCargoAuthority.lua",
         "shared/AcesRailCargoStorage.lua",
+        "shared/AcesRailRealUSADisplay.lua",
         "shared/AcesRailWorkshopAircraft.lua", "shared/AcesRailWorkshopAircraftParked.lua",
     )),
     *(MEDIA + f"lua/shared/Translate/{locale}/{name}" for locale in ("CN", "EN", "RU")
@@ -31,6 +32,7 @@ RUNTIME = {
     *(MEDIA + f"models_X/AcesRailLoad{code}Ties.x" for code in "EHMNPSU"),
     *(MEDIA + f"models_X/AcesRailLoad{code}Rack.x" for code in "MNSU"),
     *(MEDIA + f"models_X/AcesRailLoadRafalePacked{suffix}.x" for suffix in ("", "Ties")),
+    *(MEDIA + f"models_X/AcesRailLoad{code}{suffix}.x" for code in ("FA", "FP") for suffix in ("", "Ties")),
     *(MEDIA + f"models_X/AcesRailWorkshopTiedowns{name}.x" for name in (
         "AirBuzzSparrow", "BlackHawk", "Chinook", "Gyrocopter", "HomemadeGyro", "LittleBird",
         "LV93BusinessJet", "NyxHellcat", "NyxHummingbird", "NyxOrca", "ScrapMinicopter", "UH1",
@@ -38,6 +40,7 @@ RUNTIME = {
     MEDIA + "sandbox-options.txt", MEDIA + "scripts/AcesRailCargoModel.txt",
     MEDIA + "textures/AcesRailFlatcar.png", MEDIA + "textures/AcesRailCargoHardware.png",
     MEDIA + "textures/Vehicles/AcesRailRafalePacked.png",
+    MEDIA + "textures/Vehicles/AcesRailF16Options.png",
 }
 for plane, left, right in product(range(3), repeat=3):
     mask = f"{plane}{left}{right}"
@@ -56,6 +59,7 @@ SOURCE = {
     *(f"docs/wiki/{page}.md" for page in ("Home", "Transport", "Troubleshooting")),
     "tools/Build-Java.ps1", "tools/build-rail-flatcar.py",
     "tools/build-transport-visuals.py", "tools/build-packed-rafale.py",
+    "tools/build-f16-options.py",
     "workshop.txt", "workshop/localizations.json", "workshop/changelog.txt",
     *(f"workshop/descriptions/{language}.txt" for language in ("english", "russian", "schinese")),
 } | {name for name in RUNTIME if Path(name).suffix in {".lua", ".json", ".info", ".license", ".txt"}}

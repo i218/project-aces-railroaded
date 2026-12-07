@@ -3,6 +3,7 @@ local prefix = "AcesRailLoad"
 local shown = setmetatable({}, {__mode = "k"})
 local airframes = {
     D = {"VSCRafaleB", 1, false, true},
+    FA = {nil, 1, false, true}, FP = {nil, 1, false, true},
     E = {"Cessna172", 2}, P = {"PA18SuperCub", 2}, H = {"MidwestHornet", 3},
     M = {"MiG29", 2}, U = {"UH1BHuey", 6, true}, N = {"MH92Nightfang", 4, true},
     S = {"AH1SuperCobra", 2, true},
@@ -14,11 +15,12 @@ for script, profile in pairs(C.workshopAircraft) do
 end
 
 local function makeParts(presentation, secured, reserveCan)
+    if presentation == "FAD" then presentation = "FA" end
     local code = presentation:upper()
     local airframe = airframes[code] or workshopByCode[code]
     if not airframe then return end
     local scripts = getScriptManager()
-    if not scripts:getVehicle("Base." .. airframe[1]) then return end
+    if airframe[1] and not scripts:getVehicle("Base." .. airframe[1]) then return end
     local direction = code == presentation and "Forward" or "Reverse"
     local parts = {}
     local function add(component, external)
@@ -46,12 +48,12 @@ local function livery(plane, left, right, presentation)
     local mask = plane .. left .. right
     if mask == "000" then return "AcesRailFlatcar" end
     if plane ~= "0" then
-        if presentation == "R" then return "AcesRailFlatcarReverse" .. mask end
+        if presentation == "R" or presentation == "f" then return "AcesRailFlatcarReverse" .. mask end
         if presentation == "A" then return "AcesRailFlatcarRafale" .. mask end
         if presentation == "B" then return "AcesRailFlatcarRafaleReverse" .. mask end
         if presentation == "D" then return "AcesRailFlatcarRafale" .. mask end
         if presentation == "d" then return "AcesRailFlatcarRafaleReverse" .. mask end
-        if presentation ~= "" then return "AcesRailFlatcarCrated" .. mask end
+        if presentation ~= "" and presentation ~= "F" then return "AcesRailFlatcarCrated" .. mask end
     end
     if mask == "100" then return "AcesRailFlatcarLoaded" end
     return "AcesRailFlatcarCargo" .. mask
@@ -91,6 +93,9 @@ function C.showCargo(animal, bits)
         end
         state = {key = key, plane = plane, presentation = presentation, parts = parts, skin = skin, reserveCan = reserveCan}
         shown[animal] = state
+    end
+    for location, item in pairs(state.parts or {}) do
+        if animal:getAttachedItem(location) ~= item then animal:setAttachedItem(location, item) end
     end
     if visual:getSkinTexture() ~= state.skin then
         visual:setSkinTextureName(state.skin)

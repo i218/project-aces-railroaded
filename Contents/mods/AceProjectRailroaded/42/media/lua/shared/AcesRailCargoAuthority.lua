@@ -2,18 +2,25 @@ require "AcesRailCargo"
 require "AcesRailCargoStorage"
 local C = AcesRailCargo
 local storage = C.storage
+local display = require "AcesRailRealUSADisplay"
+C.realUSADisplay = display
 
 local function integer(n, lo, hi)
     return type(n) == "number" and n >= lo and n <= hi and n == math.floor(n)
 end
 
 local function status(car, slot)
+    if slot == 0 then
+        local receipt = display.status(car)
+        if receipt then return receipt end
+    end
     if not storage.legacy(car,slot) then return storage.status(car,slot) end
     if AcesRailroadedSlotStatus then return AcesRailroadedSlotStatus(car,slot) end
     return "busy"
 end
 
 local function aircraftScript(car)
+    if display.status(car) then return display.cargoId end
     if not storage.legacy(car,0) then return storage.script(car,0) end
     if AcesRailroadedCargoAircraft then return AcesRailroadedCargoAircraft(car) end
 end
@@ -51,6 +58,8 @@ local function facingRecord(car, receipt)
     local key = tostring(car)
     if receipt == "empty" then
         saved[key] = nil
+        local packs = ModData.get("AcesRailCargoF16Packing")
+        if packs then packs[key] = nil end
         return false
     end
     if #receipt ~= 36 then return false end
@@ -65,6 +74,20 @@ end
 local function aircraftStatus(car)
     local receipt = status(car, 0)
     return receipt, facingRecord(car, receipt)
+end
+
+local function presentationFor(car, receipt, script, reversed, kind)
+    if script == display.cargoId then return "FAD" end
+    if script ~= C.f16 then
+        return script and C.aircraftPresentation(script, reversed, kind) or ""
+    end
+    local row = ModData.getOrCreate("AcesRailCargoF16Packing")[tostring(car)]
+    local packedByDefault = kind == C.kind
+    if row and row.token == receipt and row.packed ~= packedByDefault then
+        local code = row.packed and "FP" or "FA"
+        return reversed and code:lower() or code
+    end
+    return C.aircraftPresentation(script, reversed, kind)
 end
 
 local function overlapsRail(x, y, level, dx, dy, halfLength, halfWidth)
@@ -118,7 +141,7 @@ function C.handle(command, player, args)
         end
         local script = #receipt == 36 and aircraftScript(args.car) or nil
         local profile = C.workshopAircraft[script]
-        local presentation = script and C.aircraftPresentation(script, reversed, unit.kind) or ""
+        local presentation = presentationFor(args.car, receipt, script, reversed, unit.kind)
         local appearance = table.concat(mask) .. presentation
         local reserve = profile and profile.reserveCan and storage.metadata(args.car, 0, receipt, "reserveCan")
         if nearby and #receipt == 36 then appearance = appearance .. ":" .. receipt end
@@ -137,6 +160,23 @@ function C.handle(command, player, args)
         return status(args.car, slot)
     end
     if not speed or speed > 0.08 or unit.derailed then return "stop" end
+    if command == "loadDisplay" then
+        if slot ~= 0 or unit.kind ~= C.kind then return "unavailable" end
+        if status(args.car, 0) ~= "empty" then return "busy" end
+        local x, y = args.x, args.y
+        if not integer(x, unit.x-15, unit.x+15) or not integer(y, unit.y-15, unit.y+15)
+            or (x-unit.x)^2 + (y-unit.y)^2 > 15^2
+            or not C.near(player, {x=x,y=y,level=unit.level}, 12) then return "unsafeGround" end
+        return display.load(args.car, x, y, unit.level)
+    end
+    if command == "pack" or command == "unpack" then
+        local receipt = status(args.car, 0)
+        if slot ~= 0 or #receipt ~= 36 or receipt ~= args.token then return "busy" end
+        if aircraftScript(args.car) ~= C.f16 then return "unavailable" end
+        local packed = command == "pack"
+        ModData.getOrCreate("AcesRailCargoF16Packing")[tostring(args.car)] = {token=receipt,packed=packed}
+        return packed and "packed" or "unpacked"
+    end
     if command == "secureCargo" or command == "releaseCargo" then
         if not C.tieDownsEnabled() then return "unavailable" end
         local receipt = status(args.car, slot)
@@ -188,17 +228,27 @@ function C.handle(command, player, args)
         if slot == 0 then
             local receipt, reversed = aircraftStatus(args.car)
             if receipt ~= args.token then return receipt == "empty" and "empty" or "busy" end
-            local _, halfLength, halfWidth = C.aircraftProfile(aircraftScript(args.car))
+            local script = aircraftScript(args.car)
+            local static = script == display.cargoId
+            local _, halfLength, halfWidth = C.aircraftProfile(script)
+            if static then halfLength, halfWidth = display.halfLength, display.halfWidth end
             if not halfLength then return "unavailable" end
             local wagon = RR.Consist.KINDS[unit.kind]
+            local along = static and (math.abs(dx)*halfLength + math.abs(dy)*halfWidth) or halfLength
+            local across = static and (math.abs(dy)*halfLength + math.abs(dx)*halfWidth) or halfWidth
             local x, y
             if args.side == 0 then
-                local behind = wagon.bodyLength/2 + wagon.couplerOver + halfLength + .95
+                local behind = wagon.bodyLength/2 + wagon.couplerOver + along + .95
                 x, y = math.floor(unit.x-dx*behind), math.floor(unit.y-dy*behind)
             else
-                local lateral = args.side * math.max(10, wagon.bodyWidth/2 + halfWidth + 1.25)
+                local lateral = args.side * math.max(10, wagon.bodyWidth/2 + across + 1.25)
                 x = math.floor(unit.x - dy * lateral)
                 y = math.floor(unit.y + dx * lateral)
+            end
+            if static then
+                if not C.near(player,{x=x+.5,y=y+.5,level=unit.level},math.max(25,along+17))
+                    or overlapsRail(x+.5,y+.5,unit.level,1,0,halfLength,halfWidth) then return "unsafeGround" end
+                return display.unload(args.car, receipt, x, y, unit.level)
             end
             if overlapsRail(x+.5, y+.5, unit.level, dx, dy, halfLength, halfWidth) then return "unsafeGround" end
             if reversed then heading = heading + 180 end

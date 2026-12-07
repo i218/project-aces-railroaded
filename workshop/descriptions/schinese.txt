@@ -8,7 +8,7 @@
 [*]还支持 Scrap Minicopter、Little Bird、Gyrocopter、Homemade Gyro、Kafeena UH-1、AirBuzz Sparrow 以及 FTZ Hummingbird、Orca 和 Hellcat。Chinook、Black Hawk 和 LV93 Business Jet 需要标准平车。
 [*]列车停稳后，可右键点击车板或在车旁按 [b]V[/b] 装载飞机，也可向左侧、右侧或后方卸载。飞机相对平车的朝向保持不变。
 [*]使用 [b]/rrcar add 1 acesaircraftonly[/b] 添加不设弹药拖车位的短平车。
-[*]装载后，F-16 以自身起落架停放在运输托盘上，座舱盖覆有帆布罩。
+[*]可以通过平车的 V 菜单或右键菜单切换已装载 F-16 的组装和运输状态。标准平车还可运输 Real USA 中的静态 F-16 展品。
 [*]标准平车不含车钩长 20.58 格。F-16 由自身起落架支撑，拆下的机翼放在机鼻下方的推车上，尾翼放在机尾下方的托架上。
 [*]多人模式下，使用 Railroader 的列车命令 [b]/rrcar add 1 acesaircraft[/b] 添加平车。
 [*]停车后，将飞机停在平车旁，关闭发动机并离开座舱。右键点击平车附近的地面，打开 [b]飞机运输平车[/b] 菜单。附近有多架可装载的飞机时，可从列表中选择。
