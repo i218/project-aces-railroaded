@@ -140,12 +140,23 @@ def audit_paths(paths):
         raise ValueError(f"Unapproved Git tree: {extra} unexpected and {missing} missing entries")
 
 
+GITHUB_NOREPLY = re.compile(
+    rb"(?:[0-9]+\+)?[a-z0-9]+(?:-[a-z0-9]+)*(?:\[bot\])?@users\.noreply\.github\.com",
+    re.IGNORECASE,
+)
+
+
+def audit_commit_emails(line):
+    addresses = line.split(b"\t")
+    if len(addresses) != 2 or any(addr and not GITHUB_NOREPLY.fullmatch(addr) for addr in addresses):
+        raise ValueError("Author and committer emails must be empty or GitHub noreply addresses")
+
+
 def snapshot(ref):
     head = git("rev-parse", "--verify", ref + "^{commit}").decode().strip()
     # GitHub also exposes its own source archives for the release tag.
     for line in git("log", "--format=%ae%x09%ce", head).splitlines():
-        if line != b"\t":
-            raise ValueError("A commit contains a nonempty author or committer email")
+        audit_commit_emails(line)
     scan("commit messages", git("log", "--format=%B", head))
     entries = {}
     for raw in git("ls-tree", "-r", "-z", head).split(b"\0"):

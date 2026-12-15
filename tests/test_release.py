@@ -13,6 +13,21 @@ spec.loader.exec_module(release)
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_commit_emails_allow_empty_and_github_noreply(self):
+        domain = b"@users.noreply.github.com"
+        for address in (b"", b"pilot" + domain, b"123+test-pilot" + domain, b"42+actions[bot]" + domain):
+            release.audit_commit_emails(address + b"\t" + address)
+            release.audit_commit_emails(b"\t" + address)
+        with self.assertRaisesRegex(ValueError, "Private metadata"):
+            release.scan("file", b"pilot" + domain)
+
+    def test_commit_emails_reject_personal_and_lookalike_addresses(self):
+        good = b"pilot" + b"@users.noreply.github.com"
+        for bad in (b"pilot" + b"@example.invalid", good + b".invalid", b"other@" + good, b"missing"):
+            for line in (bad + b"\t" + good, good + b"\t" + bad):
+                with self.subTest(line=line), self.assertRaisesRegex(ValueError, "noreply"):
+                    release.audit_commit_emails(line)
+
     def test_unexpected_path_is_rejected_even_with_runtime_extension(self):
         for path in ("private.bundle", release.MEDIA + "lua/shared/backup.lua",
                      release.MEDIA + "textures/Body/workbench.png"):
