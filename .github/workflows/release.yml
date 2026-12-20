@@ -71,4 +71,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PUSH_HEAD: ${{ github.sha }}
-        run: python3 tools/github_release.py --head "$PUSH_HEAD" --publish
+        run: python3 tools/github_release.py --head "$PUSH_HEAD" --publish --prune

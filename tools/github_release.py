@@ -1,5 +1,6 @@
 """Verify a committed Railroaded snapshot and publish its filtered archives."""
 import argparse
+import os
 import hashlib
 import io
 from itertools import product
@@ -217,11 +218,61 @@ def package(head, files, output):
     return version, (runtime, sources, sums, manifest)
 
 
+def gh(*args):
+    return subprocess.run(['gh', *args], check=True, capture_output=True, text=True)
+
+
+def retirement_candidates(pages):
+    """Keep the five most recently published builds plus every positive 50th patch."""
+    builds = {}
+    for page in pages:
+        for item in page:
+            match = re.fullmatch(r'v[0-9]+\.[0-9]+\.([0-9]+)-[0-9a-f]{12}', item['tag_name'])
+            if not match or item.get('draft') or item.get('prerelease') or not item.get('published_at'):
+                continue
+            identifier = item['id']
+            if type(identifier) is not int or identifier <= 0 or identifier in builds:
+                raise ValueError('Invalid or duplicate release ID')
+            builds[identifier] = (item, int(match[1]))
+    ordered = sorted(builds.values(), key=lambda pair: (pair[0]['published_at'], pair[0]['id']), reverse=True)
+    return [item for item, patch in ordered[5:]
+            if not item.get('immutable') and not (patch > 0 and patch % 50 == 0)]
+
+
+def prune_older(release, repo):
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo):
+        raise ValueError('Invalid repository')
+    endpoint = f'repos/{repo}/releases'
+    current = json.loads(gh('api', endpoint + '/tags/' + release['tag']).stdout)
+    if (current['tag_name'] != release['tag'] or current.get('draft') or current.get('prerelease')
+            or not current.get('published_at') or not release['assets']):
+        raise ValueError('New release is not published; preserving old releases')
+    assets = {a['name']: a for a in current['assets']}
+    for path in map(Path, release['assets']):
+        asset = assets.get(path.name)
+        digest = 'sha256:' + hashlib.sha256(path.read_bytes()).hexdigest()
+        if not asset or asset.get('digest') != digest or asset.get('size') != path.stat().st_size:
+            raise ValueError('New release assets not verified; preserving old releases')
+    pages = json.loads(gh('api', '--paginate', '--slurp', endpoint + '?per_page=100').stdout)
+    if not any(item['id'] == current['id'] for page in pages for item in page):
+        raise ValueError('New release missing from list; preserving old releases')
+    deleted = []
+    for item in retirement_candidates(pages):
+        if item['id'] == current['id'] or item['published_at'] > current['published_at']:
+            continue
+        # Delete the release and its attached assets only. Keep the Git reference.
+        gh('api', '-X', 'DELETE', endpoint + '/' + str(item['id']))
+        deleted.append(item['tag_name'])
+    print('Retired releases:', deleted)
+    return deleted
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--output", type=Path, default=ROOT / "build/releases")
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument('--prune', action='store_true')
     args = parser.parse_args()
     head, files = snapshot(args.head)
     version, assets = package(head, files, args.output.resolve())
@@ -233,6 +284,8 @@ def main():
             *(str(path) for path in assets), "--target", head,
             "--title", f"AceProject - Railroaded {version}", "--notes-file", str(notes),
         ], cwd=ROOT, check=True)
+        if args.prune:
+            prune_older({'tag': f'v{version}-{head[:12]}', 'assets': assets}, os.environ['GITHUB_REPOSITORY'])
 
 
 if __name__ == "__main__":

@@ -13,6 +13,20 @@ spec.loader.exec_module(release)
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_keep_five_builds_and_milestones(self):
+        def build(i, patch, **flags):
+            return dict(id=i, tag_name=f'v0.0.{patch}-{i:012x}',
+                        published_at=f'2026-11-{i:02d}T12:00:00Z', **flags)
+        pages = [[build(1, 50), build(2, 100), build(3, 101), build(4, 150),
+                  build(5, 151, immutable=True), build(6, 152), build(7, 200)],
+                 [build(i, 202) for i in reversed(range(8, 13))],
+                 [build(13, 203, draft=True), build(14, 204, prerelease=True),
+                  dict(build(15, 205), tag_name='manual')]]
+        self.assertEqual([r['id'] for r in release.retirement_candidates(pages)], [6, 3])
+        self.assertEqual(release.retirement_candidates([pages[1]]), [])
+        with self.assertRaises(ValueError):
+            release.retirement_candidates(pages + [pages[1]])
+
     def test_commit_emails_allow_empty_and_github_noreply(self):
         domain = b"@users.noreply.github.com"
         for address in (b"", b"pilot" + domain, b"123+test-pilot" + domain, b"42+actions[bot]" + domain):
