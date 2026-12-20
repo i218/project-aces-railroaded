@@ -1,8 +1,10 @@
-name: Release pushed batch
+name: Check pushes and release game changes
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
+
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,8 +14,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
+  checks:
     if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the last commit of this push
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test archive boundaries and the privacy gate
+        run: python3 -m unittest discover -s tests -v
+  runtime:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Compare the playable package across the entire push
+        id: compare
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          # All tracked files in this directory belong to the audited runtime inventory.
+          if [[ "$BEFORE" == 0000000000000000000000000000000000000000 ]] ||
+             git diff --quiet "$BEFORE" "$HEAD_SHA" -- Contents/mods/AceProjectRailroaded/; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            result=$?
+            if [[ $result != 1 ]]; then exit "$result"; fi
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+  release:
+    needs: [checks, runtime]
+    if: ${{ needs.runtime.outputs.changed == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -25,8 +67,6 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Test archive boundaries and the privacy gate
-        run: python3 -m unittest discover -s tests -v
       - name: Verify archives and publish one GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
